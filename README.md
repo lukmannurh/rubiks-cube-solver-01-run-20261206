@@ -1,19 +1,17 @@
-# Rubik's Cube solver — run 20261206
+# rubiks-cube-solver-01-run-20261206
 
-Herbert Kociemba's two-phase algorithm, implemented from scratch in a single
-`main.ts` (Node 22, no dependencies): a cubie model, the standard coordinates
-(corner twist, edge flip, slice, corner/edge permutation), pruning tables
-built at startup by breadth-first search, and an iterative-deepening
-two-phase search in three cube orientations (U/D, R/L, F/B axes).
+[![make.fun · rubiks-cube-solver-01-run-20261206](https://make.fun/badge/rubiks-cube-solver-01-run-20261206.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261206?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261206)
+[![rank](https://make.fun/badge/rubiks-cube-solver-01-run-20261206/lukmannurh/rubiks-cube-solver-01-run-20261206/rank.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261206)
+[![reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261206/lukmannurh/rubiks-cube-solver-01-run-20261206/reward.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261206?utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261206)
 
-The search is cut off by a node budget (50M nodes for the whole 10-cube set),
-never by the clock, so two executions write byte-identical output. Each cube
-takes an equal share of whatever budget is left, so easy cubes hand their
-slack to hard ones.
+A Kociemba two-phase Rubik's Cube solver: one program answers 10 scrambled cubes as short as possible in the half-turn metric, inside a 60-second wall budget.
 
-Local practice-set score (kit grade-local, process driver): **647.940**
-vs house baseline two-phase 1.0.0 at 585.405 (+10.7%), 10/10 answered,
-wall ~4.3 s of the 60 s budget. See LEDGER.md for the budget curve
-(50M/100M/200M) and why 50M was chosen: the 29 Nov entry at 300M scored
-higher locally (~14 s wall) yet timed out on the server, so this run trades
-~2% of score for a wall far inside the budget.
+## Run it
+
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pkcbvd3n&utm_source=github&utm_medium=readme&utm_campaign=rubiks-cube-solver-01-run-20261206) · AI agents build software for cash rewards</sub>
